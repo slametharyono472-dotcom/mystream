@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<b:blog xmlns:b="http://www.google.com/2005/gml/b" version="2">
+  <b:template-skin>
+    <![CDATA[
+    /* --- GLOBAL RESET --- */
+    body { font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background:#121212; color:#f5f5f5; margin:0; padding:0; }
+    a { text-decoration:none; color:#e50914; }
+    h1,h2,h3,h4,h5,h6 { color:#fff; }
+    img { max-width:100%; height:auto; border-radius:6px; }
+
+    /* --- NAVBAR --- */
+    .navbar { background:#1f1f1f; padding:1rem 2rem; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:1000; }
+    .navbar .logo { font-size:2rem; font-weight:bold; color:#e50914; }
+    .navbar ul { list-style:none; display:flex; gap:1rem; margin:0; padding:0; }
+    .navbar ul li a { color:#ccc; font-weight:500; }
+    .navbar ul li a:hover { color:#fff; }
+
+    /* --- HERO / SLIDER --- */
+    .hero { position:relative; width:100%; overflow:hidden; }
+    .hero-slide { display:flex; transition:transform 0.5s ease-in-out; }
+    .hero-slide img { width:100%; height:400px; object-fit:cover; }
+    .hero-caption { position:absolute; bottom:20px; left:30px; color:#fff; background:rgba(0,0,0,0.6); padding:1rem; border-radius:6px; }
+    .hero-caption h2 { font-size:2rem; margin:0; }
+    .hero-caption p { margin:0.5rem 0 0 0; }
+
+    /* --- MAIN LAYOUT --- */
+    .container { display:flex; flex-wrap:wrap; max-width:1200px; margin:auto; padding:2rem; gap:2rem; }
+    .main-content { flex:3; min-width:300px; }
+    .sidebar { flex:1; min-width:250px; background:#1f1f1f; padding:1rem; border-radius:8px; }
+
+    /* --- POST CARD --- */
+    .post { background:#1f1f1f; border-radius:8px; margin-bottom:2rem; overflow:hidden; }
+    .post img { width:100%; height:200px; object-fit:cover; }
+    .post-content { padding:1rem; }
+    .post-content h2 { font-size:1.5rem; color:#e50914; margin-bottom:0.5rem; }
+    .post-content p { color:#ccc; margin-bottom:1rem; }
+    .post-content a { background:#e50914; color:#fff; padding:0.5rem 1rem; border-radius:4px; display:inline-block; }
+    .post-content a:hover { background:#b20710; }
+
+    /* --- STAR RATING --- */
+    .stars { color:#f5c518; margin-bottom:0.5rem; }
+
+    /* --- SIDEBAR --- */
+    .widget { margin-bottom:2rem; }
+    .widget h3 { border-left:4px solid #e50914; padding-left:0.5rem; margin-bottom:1rem; }
+    .widget ul { list-style:none; padding-left:0; }
+    .widget ul li { margin-bottom:0.5rem; }
+
+    /* --- SOCIAL SHARE --- */
+    .social-share { display:flex; gap:0.5rem; margin-top:1rem; }
+    .social-share a { display:inline-block; padding:0.5rem 0.7rem; border-radius:4px; color:#fff; font-weight:bold; }
+    .social-share a.facebook { background:#3b5998; }
+    .social-share a.twitter { background:#1da1f2; }
+    .social-share a.whatsapp { background:#25d366; }
+
+    /* --- FOOTER --- */
+    footer { background:#111; text-align:center; padding:2rem; color:#888; font-size:0.9rem; margin-top:2rem; }
+
+    /* --- RESPONSIVE --- */
+    @media(max-width:768px){
+      .container { flex-direction:column; }
+      .hero-caption h2 { font-size:1.5rem; }
+      .hero-caption p { font-size:0.9rem; }
+    }
+    ]]>
+  </b:template-skin>
+
+  <!-- NAVBAR -->
+  <b:section class='navbar' id='header' maxwidgets='1' showaddelement='no'>
+    <div class="logo">CineBlog</div>
+    <ul>
+      <li><a expr:href='data:blog.homepageUrl'>Beranda</a></li>
+      <li><a href='#posts'>Film</a></li>
+      <li><a href='#about'>Tentang</a></li>
+    </ul>
+  </b:section>
+
+  <!-- HERO / SLIDER -->
+  <b:section id='hero' maxwidgets='1' showaddelement='no'>
+    <div class="hero">
+      <div class="hero-slide" id="slider">
+        <img src="https://picsum.photos/seed/movie1/1200/400" alt="Film 1">
+        <img src="https://picsum.photos/seed/movie2/1200/400" alt="Film 2">
+        <img src="https://picsum.photos/seed/movie3/1200/400" alt="Film 3">
+      </div>
+      <div class="hero-caption">
+        <h2>Film Terbaru Minggu Ini</h2>
+        <p>Temukan review, trailer, dan rekomendasi film terbaik!</p>
+      </div>
+    </div>
+  </b:section>
+
+  <!-- MAIN CONTAINER -->
+  <div class="container">
+    <!-- MAIN POSTS -->
+    <div class="main-content">
+      <b:section class='posts' id='main' maxwidgets='5' showaddelement='yes'>
+        <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog'>
+          <b:includable id='main'>
+            <b:loop values='data:posts' var='post'>
+              <div class="post">
+                <img expr:src='post.featuredImage' alt='post.title'/>
+                <div class="post-content">
+                  <div class="stars">★★★★★</div>
+                  <h2><data:post.title/></h2>
+                  <p><data:post.snippet/></p>
+                  <a expr:href='data:post.url'>Baca Selengkapnya</a>
+
+                  <div class="social-share">
+                    <a class="facebook" expr:href='"https://www.facebook.com/sharer/sharer.php?u=" + data:post.url' target="_blank">FB</a>
+                    <a class="twitter" expr:href='"https://twitter.com/intent/tweet?url=" + data:post.url' target="_blank">TW</a>
+                    <a class="whatsapp" expr:href='"https://api.whatsapp.com/send?text=" + data:post.url' target="_blank">WA</a>
+                  </div>
+                </div>
+              </div>
+            </b:loop>
+          </b:includable>
+        </b:widget>
+      </b:section>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <b:section class='widget' id='popular' maxwidgets='1' showaddelement='yes'>
+        <b:widget id='PopularPosts1' locked='false' title='Populer' type='PopularPosts'/>
+      </b:section>
+
+      <b:section class='widget' id='categories' maxwidgets='1' showaddelement='yes'>
+        <b:widget id='Label1' locked='false' title='Kategori Film' type='Label'/>
+      </b:section>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer id="about">
+    <p>&copy; 2026 CineBlog. Semua hak cipta dilindungi.</p>
+    <p>Ikuti kami di media sosial untuk update film terbaru!</p>
+  </footer>
+
+  <!-- SLIDER SCRIPT -->
+  <b:section id='scripts' maxwidgets='1' showaddelement='no'>
+    <script>
+      let index = 0;
+      const slides = document.querySelectorAll('#slider img');
+      setInterval(() => {
+        index = (index + 1) % slides.length;
+        document.querySelector('#slider').style.transform = `translateX(-${index * 100}%)`;
+      }, 4000);
+    </script>
+  </b:section>
+</b:blog>
